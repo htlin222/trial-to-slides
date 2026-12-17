@@ -41,13 +41,53 @@
 
 把一篇臨床試驗論文（全文、figure、table）轉成 ASCO／ESMO／ASH 風格的 PowerPoint 期刊簡報，附繁體中文學術講稿。
 
-[Install](#install) · [Use](#use) · [Deck contents](#what-the-deck-contains) · [Themes](#themes) · [Questions](#questions) · [Limits](#limits)
+[Themes](#themes) · [Deck contents](#what-the-deck-contains) · [Install](#install) · [Use](#use) · [Questions](#questions) · [Limits](#limits)
 
-| Event-free survival | Patient flow |
-|---|---|
-| ![Kaplan-Meier curve slide of event-free survival with the experimental group in teal](docs/event-free-survival.jpg) | ![CONSORT-style patient flow slide](docs/patient-flow.jpg) |
-| **Subgroup forest plot** | **Adverse events** |
-| ![Forest plot slide of subgroup hazard ratios](docs/subgroups.jpg) | ![Adverse event comparison slide by treatment group](docs/adverse-events.jpg) |
+## Themes
+
+The same trial in each theme. Every image shows the survival curve, baseline table and subgroup forest plot.
+
+### Default: `--theme mono`
+
+![Default black and white PowerPoint theme with one teal highlight: Kaplan-Meier curve, baseline table and forest plot](docs/theme-mono.png)
+
+Black and white, with teal for the experimental group and the key finding. Use `--theme bw` to leave out the teal.
+
+### NEJM style: `--theme nejm`
+
+![NEJM style PowerPoint slides: blue and red Kaplan-Meier curves, boxed baseline table with cream rows, forest plot with black squares](docs/theme-nejm.png)
+
+Serif titles, boxed tables with cream rows, black squares and a diamond for the overall estimate.
+
+### JAMA style: `--theme jama`
+
+![JAMA style PowerPoint slides: red and slate Kaplan-Meier curves with gridlines, table with red top rule, forest plot with hairlines](docs/theme-jama.png)
+
+Light gridlines, tables with a red top rule, P values without a leading zero.
+
+### Lancet style: `--theme lancet`
+
+![Lancet style PowerPoint slides: blue and red Kaplan-Meier curves, plain table, forest plot with boxed points and raised decimal points](docs/theme-lancet.png)
+
+Light titles, tables without row lines, raised decimal points, "Favours" in forest plots.
+
+### JCO style: `--theme jco`
+
+![Journal of Clinical Oncology style PowerPoint slides: blue and dark red Kaplan-Meier curves, table with gray rows, forest plot with blue circles](docs/theme-jco.png)
+
+Gray alternate rows, blue circles with capped intervals.
+
+### Choose a theme
+
+Ask for it in Claude ("use the NEJM theme"), or build with:
+
+```bash
+bash scripts/render.sh --theme nejm
+```
+
+Journal themes need their Google Fonts on the computer that opens the deck. `bash scripts/fonts.sh nejm` installs them on macOS or Linux; on Windows, install them from Google Fonts. Add `--office-fonts` to use Office fonts instead.
+
+[references/themes.md](references/themes.md) names the colours, fonts and the published table or figure behind each element, and says which ones could not be checked.
 
 ## What it does
 
@@ -72,24 +112,9 @@ Slides are in English and speaker notes are in Traditional Chinese. Change this 
 
 The slides follow what the paper reports. The worked example has 22.
 
-## Themes
-
-The default is black and white with one teal highlight. Choose a journal style with `--theme`:
-
-```bash
-bash scripts/render.sh --theme nejm      # mono (default), bw, nejm, jama, lancet, jco
-```
-
-| `--theme` | Baseline table, Kaplan–Meier curve, forest plot |
+| Patient flow | Adverse events |
 |---|---|
-| `nejm` | ![PowerPoint slides in NEJM style: boxed table with cream rows, blue and red survival curves, forest plot with black squares](docs/theme-nejm.jpg) |
-| `jama` | ![PowerPoint slides in JAMA style: table with red top rule, survival curves with gridlines, forest plot with hairlines](docs/theme-jama.jpg) |
-| `lancet` | ![PowerPoint slides in Lancet style: plain table, blue and red survival curves, raised decimal points](docs/theme-lancet.jpg) |
-| `jco` | ![PowerPoint slides in JCO style: table with gray rows, blue and dark red survival curves, forest plot with blue circles](docs/theme-jco.jpg) |
-
-Group colours come from [ggsci](https://nanx.me/ggsci/). Fonts are the closest matches found on Google Fonts. [references/themes.md](references/themes.md) gives the published table or figure behind each element, and says which ones could not be checked.
-
-Journal themes need their fonts on the computer that opens the deck. `bash scripts/fonts.sh nejm` installs them on macOS or Linux; on Windows, install them from Google Fonts. Add `--office-fonts` to use Office fonts instead.
+| ![CONSORT-style patient flow slide](docs/patient-flow.jpg) | ![Adverse event comparison slide by treatment group](docs/adverse-events.jpg) |
 
 ## Who it is for
 
