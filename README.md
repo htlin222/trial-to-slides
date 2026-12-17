@@ -134,7 +134,7 @@ git clone https://github.com/htlin222/trial-to-slides ~/.claude/skills/trial-to-
 
 Claude app: download [`trial-to-slides.skill`](https://github.com/htlin222/trial-to-slides/releases/latest/download/trial-to-slides.skill) and upload it as a skill, if your plan or organization allows it.
 
-Requirements: Node.js with `pptxgenjs`; Python 3 with `numpy` and `Pillow` (and `fonttools` for journal themes); LibreOffice; `pdftoppm`; `rsvg-convert`; `zip`.
+Requirements: Node.js with `pptxgenjs`; Python 3 with `numpy`, `Pillow` and `markitdown[pptx]` (and `fonttools` for journal themes); LibreOffice; `pdftoppm`; `rsvg-convert`; `zip`.
 The PNG figures use the Inter font. The deck uses Arial unless a journal theme is chosen. If Claude's `pptx` skill is present, the finished file is also validated with it.
 
 ## Use

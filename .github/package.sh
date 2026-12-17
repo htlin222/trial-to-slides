@@ -11,4 +11,10 @@ if f.get('name')!='trial-to-slides': sys.exit('wrong skill name')
 d=f.get('description','')
 if not 0<len(d)<=1024 or re.search(r'[<>]',d): sys.exit('description must be 1 to 1024 characters without angle brackets')
 P
+python3 - "$W/trial-to-slides" <<'P'
+import pathlib,re,sys
+r=pathlib.Path(sys.argv[1]);have={p.name for p in r.rglob('*') if p.is_file()}
+bad=[f'{m.relative_to(r)}: {n}' for m in r.rglob('*.md') for n in sorted(set(re.findall(r'[\w-]+\.(?:py|sh|js)\b',m.read_text(encoding='utf-8')))) if n not in have]
+if bad: sys.exit('Scripts named in the instructions but not in the package:\n'+'\n'.join(bad))
+P
 (cd "$W" && zip -qrXD "$OUT" trial-to-slides); rm -rf "$W"; unzip -l "$OUT" | tail -1

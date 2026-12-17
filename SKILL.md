@@ -23,7 +23,7 @@ The user named PowerPoint, so deliver the files; do not swap in another format. 
 6. **Independent review** with `references/review-prompt.md` (the user wants this every time). Fix, re-render, look again.
 7. **Deliver** both files with SendUserFile and reply as described below.
 
-Needs node with pptxgenjs, python3 with numpy and Pillow (and fonttools for journal themes), LibreOffice, pdftoppm, rsvg-convert. If one is missing, install it.
+Needs node with pptxgenjs, python3 with numpy, Pillow and `markitdown[pptx]` (and fonttools for journal themes), LibreOffice, pdftoppm, rsvg-convert. If one is missing, install it.
 
 ## Slide plan
 
