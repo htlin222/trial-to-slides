@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+*.pptx
+*.pdf
+*.zip
+*.skill
+svg/
+png/
+s-*.jpg
+grid*.png
+.DS_Store
+.env
