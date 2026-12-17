@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # Build deck, validate, export transparent PNGs, and make contact sheets. Run in the folder that holds build.js.
+# Usage: render.sh [--theme mono|bw|nejm|jama|lancet|jco] [--office-fonts]
 set -euo pipefail
-node build.js
+S="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; TH=mono; A=("$@")
+for i in "${!A[@]}"; do case "${A[$i]}" in --theme) TH="${A[$((i+1))]:-mono}";; --theme=*) TH="${A[$i]#--theme=}";; esac; done
+bash "$S/fonts.sh" "$TH" || echo "fonts not installed: the preview will use substitutes"
+node build.js "$@"
 F=$(ls -t *.pptx | head -1); B="${F%.pptx}"
 P=""; for d in /mnt/skills/public/pptx "$HOME"/.claude/skills/pptx "$HOME"/.claude/skills/synced/*/pptx; do [ -f "$d/scripts/office/validate.py" ] && P="$d" && break; done
 if [ -n "$P" ]; then python3 "$P/scripts/office/validate.py" "$F"; python3 "$P/scripts/office/soffice.py" --headless --convert-to pdf "$F" >/dev/null

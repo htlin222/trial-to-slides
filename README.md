@@ -26,6 +26,7 @@
 <a href="scripts/render.sh"><img alt="Bash build script" src="https://img.shields.io/badge/Bash-script-111111?logo=gnubash&logoColor=white"></a>
 </p>
 <p align="center">
+<a href="#themes"><img alt="Journal themes: NEJM, JAMA, The Lancet, JCO" src="https://img.shields.io/badge/themes-NEJM_%7C_JAMA_%7C_Lancet_%7C_JCO-006F78"></a>
 <a href="#what-it-does"><img alt="ASCO, ESMO and ASH meeting style" src="https://img.shields.io/badge/style-ASCO_|_ESMO_|_ASH-555555"></a>
 <a href="#what-the-deck-contains"><img alt="Kaplan-Meier survival curves" src="https://img.shields.io/badge/chart-Kaplan--Meier-555555"></a>
 <a href="#what-the-deck-contains"><img alt="Subgroup forest plots" src="https://img.shields.io/badge/chart-forest_plot-555555"></a>
@@ -38,7 +39,7 @@
 
 把一篇臨床試驗論文（全文、figure、table）轉成 ASCO／ESMO／ASH 風格的 PowerPoint 期刊簡報，附繁體中文學術講稿。
 
-[Install](#install) · [Use](#use) · [Deck contents](#what-the-deck-contains) · [Questions](#questions) · [Limits](#limits)
+[Install](#install) · [Use](#use) · [Deck contents](#what-the-deck-contains) · [Themes](#themes) · [Questions](#questions) · [Limits](#limits)
 
 | Event-free survival | Patient flow |
 |---|---|
@@ -49,7 +50,8 @@
 ## What it does
 
 - Writes each slide title as the slide's main finding, in a full academic sentence.
-- Uses black, gray and white, with teal only for the experimental group's data and the point stated in the title.
+- Uses black, gray and white by default, with teal only for the experimental group's data and the point stated in the title. Journal themes are optional.
+- Gives every table, figure and chart a reference to its place in the paper, such as Table 2 or Figure 3A, and warns when one is missing.
 - Draws everything as native PowerPoint shapes and tables, so it can be edited. Teal is a theme colour and can be changed once for the whole deck.
 - Reads survival curves off the published figure, then checks them against the published estimates.
 - Checks patient counts and percentages, and lists inconsistencies found in the paper.
@@ -67,6 +69,25 @@ Slides are in English and speaker notes are in Traditional Chinese. Change this 
 | Interpretation | Strengths and limitations, conclusions |
 
 The slides follow what the paper reports. The worked example has 22.
+
+## Themes
+
+The default is black and white with one teal highlight. Choose a journal style with `--theme`:
+
+```bash
+bash scripts/render.sh --theme nejm      # mono (default), bw, nejm, jama, lancet, jco
+```
+
+| `--theme` | Baseline table, Kaplan–Meier curve, forest plot |
+|---|---|
+| `nejm` | ![PowerPoint slides in NEJM style: boxed table with cream rows, blue and red survival curves, forest plot with black squares](docs/theme-nejm.jpg) |
+| `jama` | ![PowerPoint slides in JAMA style: table with red top rule, survival curves with gridlines, forest plot with hairlines](docs/theme-jama.jpg) |
+| `lancet` | ![PowerPoint slides in Lancet style: plain table, blue and red survival curves, raised decimal points](docs/theme-lancet.jpg) |
+| `jco` | ![PowerPoint slides in JCO style: table with gray rows, blue and dark red survival curves, forest plot with blue circles](docs/theme-jco.jpg) |
+
+Group colours come from [ggsci](https://nanx.me/ggsci/). Fonts are the closest matches found on Google Fonts. [references/themes.md](references/themes.md) gives the published table or figure behind each element, and says which ones could not be checked.
+
+Journal themes need their fonts on the computer that opens the deck. `bash scripts/fonts.sh nejm` installs them on macOS or Linux; on Windows, install them from Google Fonts. Add `--office-fonts` to use Office fonts instead.
 
 ## Who it is for
 
@@ -86,8 +107,8 @@ git clone https://github.com/htlin222/trial-to-slides ~/.claude/skills/trial-to-
 
 Claude app: zip this folder and upload it as a skill, if your plan or organization allows it.
 
-Requirements: Node.js with `pptxgenjs`; Python 3 with `numpy` and `Pillow`; LibreOffice; `pdftoppm`; `rsvg-convert`; `zip`.
-The PNG figures use the Inter font. The deck uses Arial. If Claude's `pptx` skill is present, the finished file is also validated with it.
+Requirements: Node.js with `pptxgenjs`; Python 3 with `numpy` and `Pillow` (and `fonttools` for journal themes); LibreOffice; `pdftoppm`; `rsvg-convert`; `zip`.
+The PNG figures use the Inter font. The deck uses Arial unless a journal theme is chosen. If Claude's `pptx` skill is present, the finished file is also validated with it.
 
 ## Use
 
@@ -108,9 +129,10 @@ JP=~/.claude/skills/trial-to-slides/scripts/ bash ~/.claude/skills/trial-to-slid
 | `SKILL.md` | Workflow, and rules for titles, colour and data |
 | `scripts/lib.js` | Drawing library: one call gives a PowerPoint shape and its SVG twin |
 | `scripts/components.js` | Survival curves, forest plots, adverse-event plots, bar charts, conclusions |
+| `scripts/themes.js`, `scripts/fonts.sh` | Themes and their fonts |
 | `scripts/digitize_km.py` | Reads survival curves from a figure image |
 | `scripts/render.sh` | Builds the deck, exports PNGs and contact sheets |
-| `references/` | Component reference and review prompt |
+| `references/` | Component reference, theme sources and review prompt |
 | `assets/example/` | Complete worked example |
 
 ## Questions
@@ -145,6 +167,8 @@ article text or original figures are included. This project is not affiliated wi
 ## Acknowledgement
 
 The idea for this skill was inspired by [Clinical Care Options, part of Decera Clinical Education](https://deceraclinical.com/education/content/about-us), which offers clinicians downloadable, editable slide sets. This is an independent project. It uses none of their materials and is not affiliated with or endorsed by them.
+
+Journal theme colours are from [ggsci](https://nanx.me/ggsci/) by Nan Xiao. NEJM, JAMA, The Lancet and Journal of Clinical Oncology are named only to describe a visual style. The themes use no logo or licensed font, and the journals have not reviewed or endorsed them.
 
 ## Contributing
 

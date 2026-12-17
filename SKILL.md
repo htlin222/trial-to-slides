@@ -1,6 +1,6 @@
 ---
 name: trial-to-slides
-description: Turn one clinical trial paper into an ASCO/ESMO/ASH-style PowerPoint deck. Use when the user pastes or attaches a journal article's full text with its figures and tables and wants a pptx, slides or journal deck, or says trial-to-slides, journal-pptx, 期刊簡報, 把這篇 trial 做成 pptx. Produces editable black-and-white slides with one teal highlight per slide, titles that state the finding, redrawn survival curves and forest plots, Traditional Chinese academic speaker notes, and transparent PNG figures. Not for seminars built from several sources or pharma decks (use seminar) or for a single concept diagram (use minimal-concept-diagram).
+description: Turn one clinical trial paper into an ASCO/ESMO/ASH-style PowerPoint deck. Use when the user pastes or attaches a journal article's full text with its figures and tables and wants a pptx, slides or journal deck, or says trial-to-slides, journal-pptx, 期刊簡報, 把這篇 trial 做成 pptx. Produces editable black-and-white slides with one teal highlight per slide, titles that state the finding, redrawn survival curves and forest plots, Traditional Chinese academic speaker notes, and transparent PNG figures. Optional journal themes with --theme nejm, jama, lancet or jco. Not for seminars built from several sources or pharma decks (use seminar) or for a single concept diagram (use minimal-concept-diagram).
 ---
 
 # Trial to slides
@@ -19,11 +19,11 @@ The user named PowerPoint, so deliver the files; do not swap in another format. 
    landmark estimates and medians with the paper; accept within about 0.3 points. Plot the result once and look at it.
 4. **Build.** Copy `assets/example/` to the working folder, point `D` at this skill's `scripts/`, and replace all content.
    Read `references/components.md` first. Never leave content from the example in the new deck.
-5. **Render** with `bash <skill>/scripts/render.sh`. Look at every `grid*.png` and at the PNGs. Fix overlaps, overflow, orphan words.
+5. **Render** with `bash <skill>/scripts/render.sh [--theme mono|bw|nejm|jama|lancet|jco]`. Look at every `grid*.png` and at the PNGs. Fix overlaps, overflow, orphan words.
 6. **Independent review** with `references/review-prompt.md` (the user wants this every time). Fix, re-render, look again.
 7. **Deliver** both files with SendUserFile and reply as described below.
 
-Needs node with pptxgenjs, python3 with numpy and Pillow, LibreOffice, pdftoppm, rsvg-convert. If one is missing, install it.
+Needs node with pptxgenjs, python3 with numpy and Pillow (and fonttools for journal themes), LibreOffice, pdftoppm, rsvg-convert. If one is missing, install it.
 
 ## Slide plan
 
@@ -46,13 +46,26 @@ reason never write a slide number in text or notes.
 - Slides in English; speaker notes in formal Traditional Chinese, as a spoken academic report. Mark opinions that are not in the paper
   as ［講者評論］ and own calculations as 自行計算. Leave a placeholder for speaker name and disclosures in the cover notes only.
 
-## Teal
+## Themes and references
+
+- Default `mono`: black and white with one teal highlight. Use a journal theme when the user says `--theme nejm`, "NEJM style", "Lancet 風格"
+  and so on. Do not switch to the theme of the journal that published the paper unless asked.
+- `references/themes.md` gives the colours, fonts and the measured source of every element. Read it before changing a theme.
+- Journal themes use Google Fonts, which `scripts/fonts.sh` installs here. Tell the user to install them too (send the font files or
+  the Google Fonts names), or build with `--office-fonts`.
+- Never add a journal's logo or masthead, and never present a deck as issued by the journal.
+- Every table, figure and chart carries a reference to its place in the paper through `ref` ("Table 2", "Figure 3A", "Methods, Treatment").
+  Data from another source need that source in full. Fix every "No reference" warning before delivery.
+
+## Teal (the key colour)
+
+In a journal theme read "teal" below as the key colour of that theme, and the control group takes the control colour.
 
 Black, gray and white, plus teal 006F78 used for two things only:
 1. the experimental group's data in every chart (control is white or gray);
 2. the one point the title states: its number, table row, card or P value.
 Titles stay black. One focus per slide. If the finding is "no difference", teal marks only the group colour. Teal is theme accent 1, so the
-deck can be recoloured in PowerPoint. If the user asks for black and white, set TEAL in `scripts/lib.js` to 111111 in a copy.
+deck can be recoloured in PowerPoint. If the user asks for pure black and white, use `--theme bw`.
 
 ## Data rules
 
