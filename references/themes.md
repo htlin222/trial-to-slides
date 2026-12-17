@@ -1,7 +1,7 @@
 # Themes
 
 `bash scripts/render.sh --theme nejm` or `T2S_THEME=nejm`. List all with `node scripts/themes.js`. Definitions: `scripts/themes.js`.
-Add `--office-fonts` to use fonts that ship with Microsoft Office instead of Google Fonts.
+Add `--font "Name"` to use another typeface in any theme, or `--office-fonts` to use fonts that ship with Microsoft Office instead of Google Fonts.
 
 | Theme | Experimental / key finding | Control | Title font | Text and chart font |
 |---|---|---|---|---|
@@ -10,9 +10,9 @@ Add `--office-fonts` to use fonts that ship with Microsoft Office instead of Goo
 | `nejm` | `0072B5` | `BC3C29` | Newsreader | Cabin |
 | `jama` | `B24745` | `374E55` | Asap | Asap |
 | `lancet` | `00468B` | `ED0000` | Source Sans 3 | Source Sans 3 |
-| `jco` | `0073C2` | `A73030` | Arimo | Arimo |
+| `jco` | `0077A9` | `AB1E2F` | Roboto | Roboto |
 
-Group colours are values from the NEJM, JAMA, Lancet and JCO palettes of [ggsci](https://nanx.me/ggsci/) (Nan Xiao), read from `R/palettes.R`, commit 37b74f8.
+Group colours are values from the NEJM, JAMA and Lancet palettes of [ggsci](https://nanx.me/ggsci/) (Nan Xiao), read from `R/palettes.R`, commit 37b74f8. JCO colours were measured.
 The other colours were sampled from the references below.
 
 ## Reference for each element
@@ -56,13 +56,22 @@ The other colours were sampled from the references below.
 
 ### JCO
 
+Sources
+- A: Spigel DR, et al. PACIFIC, five-year outcomes. J Clin Oncol 2022. https://ascopubs.org/doi/10.1200/JCO.21.01308
+- B: Ng TL, et al. REaCT-Hold BMA. J Clin Oncol 2026. https://ascopubs.org/doi/10.1200/JCO-26-00204
+
 | Element | Rule in the theme | Reference |
 |---|---|---|
-| Type | Helvetica-like sans | Seen: figures of ADAURA, J Clin Oncol 2023, [PMC10082285](https://pmc.ncbi.nlm.nih.gov/articles/PMC10082285/). The font name was not confirmed, because the journal site was not read |
-| Table | Black rule under bold heads, alternate gray rows, rule at the end | Seen: Table 1, same article |
-| Survival curve | Blue and dark red, no gridlines, "No. at risk:" in regular weight | Seen: Figure 1, same article |
-| Forest plot | Alternate gray rows, blue circles, capped intervals, solid line at 1, dashed line at the overall estimate | Seen: Figure 2, same article |
-| Flow diagram | White square-cornered boxes | Default of this project; no JCO flow diagram was checked |
+| Type | Roboto | Measured: website text in A and B. The typeface inside figures was not identified |
+| Table | Bold heads without fill, heavy black rule below, body `E3E0E1`, thin rule `211E1F` under every row | Measured: A, Table 1 |
+| Flow diagram | Boxes `D3DFED`, no outline, square corners, black connectors | Measured: A, Figure 1; B, Figure 1 is similar (`D7DFEC`) |
+| Group colours | Blue `0077A9` and dark red `AB1E2F` | Measured: A, Figures 2 and 4. B uses blue for the standard group |
+| Survival curve | Proportion from 0 to 1.0 in steps of 0.2, dashed landmark line, numbers at risk in the colour of the curve | Seen: A, Figures 2 and 4; B, Figure 2 (numbers at risk in black) |
+| Result panel | Black rules above and below, no fill | Seen: small result tables in A, Figures 2 and 4; B, Figure 2 |
+| Forest plot | Blue circles and capped intervals, solid line at 1, alternate gray rows, arrows with "better" below | Seen: A, Figure 3. Darker rows are `D0D2D1`, not `B9B9B9`, so that the markers stay visible |
+
+The measured colours replace the ggsci JCO palette (`0073C2`, `EFC000`, `868686`, `CD534C`), whose second colour, yellow, is hard to read on white.
+Bars, adverse-event plots, dose calendars and conclusions have no JCO reference; they only take the font and colours.
 
 ## How the fonts were chosen
 
@@ -73,10 +82,10 @@ letters and on relative width; the closest were then compared by eye.
 - NEJM text (Scala Sans): Cabin. Rosario scored higher but its default figures are old style, which makes numbers in tables uneven.
 - JAMA (Guardian TextSans): Asap, the highest score and the same width.
 - Lancet: the same family as the website, no matching needed.
-- JCO: Arimo, which has the widths of Arial and Helvetica.
+- JCO: Roboto, the font of the journal's website.
 
-Survival axes keep percent labels in all themes so that curves can be compared between decks; NEJM and The Lancet print the numbers without the
-sign, and JAMA and JCO print probabilities.
+Survival axes keep percent labels except in `jco`, which shows proportions. NEJM and The Lancet print the numbers without the sign, and JAMA
+prints probabilities; these were left as percentages.
 
 These are look-alike styles for teaching slides. They contain no journal logo, masthead or licensed font, and no journal has reviewed or
 endorsed them.

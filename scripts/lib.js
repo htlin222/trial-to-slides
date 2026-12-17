@@ -13,7 +13,8 @@ const C=pres.SchemeColor;
 const hx=h=>[h,'#'+h];
 const COL={teal:[C.accent1,'#'+T.key],ink:[C.text1,'#'+T.ink],gray:[C.text2,'#'+T.gray],foot:[C.accent3,'#'+T.foot],track:[C.background2,'#'+T.track],white:[C.background1,'#FFFFFF'],mid:[C.accent4,'#'+T.mid],card:[C.accent6,'#'+T.card],band:[C.accent5,'#'+T.band],
  ctl:T.ctl===T.mid?[C.accent4,'#'+T.ctl]:[C.accent2,'#'+T.ctl],ctlText:T.ctlText===T.gray?[C.text2,'#'+T.gray]:[C.accent2,'#'+T.ctlText],ctlFill:T.ctlFill==='FFFFFF'?[C.background1,'#FFFFFF']:[C.accent2,'#'+T.ctlFill],ctlOn:T.ctlOn==='FFFFFF'?[C.background1,'#FFFFFF']:[C.text1,'#'+T.ink],ctlEdge:T.ctlEdge===T.ctl?[C.accent2,'#'+T.ctl]:[C.text1,'#'+T.ink],
- axis:T.axis===T.ink?[C.text1,'#'+T.ink]:hx(T.axis),edge:T.cardEdge===T.ink?[C.text1,'#'+T.ink]:hx(T.cardEdge),hair:hx(T.hair),rule:hx(T.rule)};
+ axis:T.axis===T.ink?[C.text1,'#'+T.ink]:hx(T.axis),edge:!T.cardEdge||T.cardEdge===T.ink?[C.text1,'#'+T.ink]:hx(T.cardEdge),hair:hx(T.hair),rule:hx(T.rule),stripe:hx(T.stripe||T.track)};
+Object.assign(COL,{ctrl:COL.ctl,ctrlText:COL.ctlText,ctrlFill:COL.ctlFill,ctrlLine:COL.ctlEdge,cardFill:COL.card}); // names used by earlier decks
 const b=(x,y,w,h)=>({x:x*U,y:y*U,w:w*U,h:h*U});
 pres.defineSlideMaster({title:'TITLE',background:{color:C.background1},objects:[
  {placeholder:{options:{name:'title',type:'title',...b(40,96,600,80),fontSize:38,bold:T.titleBold,color:C.text1,align:'left',valign:'bottom',margin:0},text:''}},
@@ -32,7 +33,7 @@ const footRuns=t=>String(t).split(/(\*[^*]+\*)/).filter(Boolean).map(x=>/^\*[^*]
 const footSvg=t=>String(t).split(/(\*[^*]+\*)/).filter(Boolean).map(x=>/^\*[^*]+\*$/.test(x)?`<tspan font-style="italic">${esc(x.slice(1,-1))}</tspan>`:esc(x)).join('');
 let CFG={file:'deck.pptx',citation:'',groups:['Treatment','Placebo']},section=null;
 // init({file, title, citation, groups:[experimental, control]})  -- call once, before any slide
-function init(o){CFG={...CFG,...o};pres.title=o.title||'Trial deck';return CFG;}
+function init(o){CFG={...CFG,...o};if(T.name!=='mono')CFG.file=CFG.file.replace(/\.pptx$/,`-${T.name}.pptx`);pres.title=o.title||'Trial deck';return CFG;}
 function newSection(t){section=t;pres.addSection({title:t});}
 const putTitle=(s,title)=>{const T=String(title).split('\n');s.addText(T.flatMap((t,i)=>runs(t,{},i===T.length-1)),{placeholder:'title'});};
 // slide({id, title, source, notes}) -- source is appended to the citation in the footer
@@ -72,13 +73,13 @@ function text(lines,x,y,w,h,o={}){const {size=9.5,bold=false,color='ink',align='
  const lh=L.map(l=>l.size*1.2),tot=lh.reduce((a,c)=>a+c,0);let yy=valign==='top'?y:valign==='bottom'?y+h-tot:y+(h-tot)/2;
  const ax=align==='center'?x+w/2:align==='right'?x+w:x;
  L.forEach((l,i)=>{cur.svg.push(`<text x="${ax}" y="${(yy+l.size*0.94).toFixed(2)}" font-size="${l.size}" font-weight="${l.bold?BW:400}" fill="${COL[l.color][1]}" text-anchor="${{left:'start',center:'middle',right:'end'}[align]}">${svgt(l.t)}</text>`);yy+=lh[i];});}
-function card(lines,x,y,w,h,o={}){rect(x,y,w,h,{...o,fill:o.teal?'teal':o.black?'ink':(o.fill||'card'),stroke:o.teal?'teal':(o.stroke||'edge')});
+function card(lines,x,y,w,h,o={}){rect(x,y,w,h,{...o,fill:o.teal?'teal':o.black?'ink':(o.fill||'card'),stroke:o.teal?'teal':(o.stroke||(T.cardEdge?'edge':o.fill||o.black?'ink':null))});
  text(lines,x+(o.pad??6),y,w-2*(o.pad??6),h,{align:'center',...o,color:(o.black||o.teal)?'white':(o.color||'ink')});}
 // native table; cells string or {t,bold,color,align,span}; o.ref = the table or figure in the paper. Rules and fills follow the theme.
 function table(x,y,cw,rh,rows,o={}){const {size=9.5,header=true,align=[]}=o;element(o);const W=cw.reduce((a,c)=>a+c,0);const R=Array.isArray(rh)?rh:rows.map(()=>rh),N=rows.length,S=T.table;
  const none={type:'none'},ln=(pt,c)=>({type:'solid',pt,color:c});
- const fillOf=(hd,i)=>S==='nejm'?(hd?hx(T.head):(i-(header?1:0))%2===0?COL.band:null):S==='jama'?COL.band:S==='jco'?(!hd&&(i-(header?1:0))%2===0?COL.band:null):null;
- const bottom=(hd,i)=>{const last=i===N-1;return S==='rule'?(hd?[1.5,'111111',1.1]:[0.5,'999999',0.4]):S==='nejm'?(hd?[1,T.rule,0.8]:last?[1.25,T.rule,0.9]:null):S==='jama'?(hd?[1.25,T.ink,0.9]:last?[1,T.ink,0.7]:[0.5,T.hair,0.5]):(hd?[1.25,T.rule,0.9]:last?[1,T.rule,0.7]:null);};
+ const fillOf=(hd,i)=>S==='nejm'?(hd?hx(T.head):(i-(header?1:0))%2===0?COL.band:null):S==='jama'?COL.band:S==='jco'?(hd?null:COL.band):null;
+ const bottom=(hd,i)=>{const last=i===N-1;return S==='rule'?(hd?[1.5,'111111',1.1]:[0.5,'999999',0.4]):S==='nejm'?(hd?[1,T.rule,0.8]:last?[1.25,T.rule,0.9]:null):S==='jama'?(hd?[1.25,T.ink,0.9]:last?[1,T.ink,0.7]:[0.5,T.hair,0.5]):S==='jco'?(hd?[2,T.ink,1.4]:[0.75,T.rule,0.55]):(hd?[1.25,T.rule,0.9]:last?[1,T.rule,0.7]:null);};
  const top=i=>i===0?(S==='nejm'?[1.25,T.rule,0.9]:S==='jama'?[3,T.rule,2.2]:null):null,side=S==='nejm'?[1.25,T.rule,0.9]:null;
  cur.s.addTable(rows.map((r,i)=>r.map((c,j)=>{c=typeof c==='string'?{t:c}:c;const hd=header&&i===0,f=fillOf(hd,i),B=bottom(hd,i),P=top(i);
   return{text:runs(c.t,{bold:hd||!!c.bold,color:COL[c.color||'ink'][0],fontSize:Math.round(size*PT*2)/2},true),options:{align:c.align||align[j]||'left',valign:'middle',fontSize:Math.round(size*PT*2)/2,margin:[0,0.06,0,0.06],...(f?{fill:{color:f[0]}}:{}),...(c.span?{colspan:c.span}:{}),

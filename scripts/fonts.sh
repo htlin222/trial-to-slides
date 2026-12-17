@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Install the Google Fonts that a theme uses, as static files (Regular, Bold, Italic, Bold Italic) that PowerPoint and LibreOffice can read.
-# Usage: fonts.sh <theme> [target folder]. Needs git, python3 and fonttools. All fonts used are under the SIL Open Font License.
+# Usage: fonts.sh <theme> [target folder]. Set T2S_FONT to install that Google Font instead. Needs git, python3 and fonttools. All fonts used are under the SIL Open Font License.
 set -euo pipefail
 S="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"; T="${1:-mono}"; OUT="${2:-}"
 case "$(uname)" in Darwin) D="$HOME/Library/Fonts";; *) D="${XDG_DATA_HOME:-$HOME/.local/share}/fonts";; esac
 [ -n "$OUT" ] && D="$OUT"; mkdir -p "$D"
-node "$S/themes.js" fonts "$T" | while IFS= read -r F; do
+{ if [ -n "${T2S_FONT:-}" ]; then echo "$T2S_FONT"; else node "$S/themes.js" fonts "$T"; fi; } | while IFS= read -r F; do
  [ "$F" = Arial ] && continue
  N="$(echo "$F" | tr -d ' ')"; [ -f "$D/$N-Regular.ttf" ] && continue
  [ -z "$OUT" ] && command -v fc-list >/dev/null && fc-list ":family=$F" | grep -q "$N-Regular" && continue

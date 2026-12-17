@@ -73,9 +73,9 @@ Light titles, tables without row lines, raised decimal points, "Favours" in fore
 
 ### JCO style: `--theme jco`
 
-![Journal of Clinical Oncology style PowerPoint slides: blue and dark red Kaplan-Meier curves, table with gray rows, forest plot with blue circles](docs/theme-jco.png)
+![Journal of Clinical Oncology style PowerPoint slides: blue and dark red Kaplan-Meier curves with a proportion axis, ruled gray table, forest plot with blue circles](docs/theme-jco.png)
 
-Gray alternate rows, blue circles with capped intervals.
+Survival as a proportion, ruled gray tables, blue circles with capped intervals, pale blue flow boxes.
 
 ### Choose a theme
 
@@ -85,7 +85,7 @@ Ask for it in Claude ("use the NEJM theme"), or build with:
 bash scripts/render.sh --theme nejm
 ```
 
-Journal themes need their Google Fonts on the computer that opens the deck. `bash scripts/fonts.sh nejm` installs them on macOS or Linux; on Windows, install them from Google Fonts. Add `--office-fonts` to use Office fonts instead.
+Journal themes need their Google Fonts on the computer that opens the deck. `bash scripts/fonts.sh nejm` installs them on macOS or Linux; on Windows, install them from Google Fonts. Add `--office-fonts` to use Office fonts instead, or `--font "Name"` for any other typeface.
 
 [references/themes.md](references/themes.md) names the colours, fonts and the published table or figure behind each element, and says which ones could not be checked.
 
@@ -195,7 +195,7 @@ article text or original figures are included. This project is not affiliated wi
 
 The idea for this skill was inspired by [Clinical Care Options, part of Decera Clinical Education](https://deceraclinical.com/education/content/about-us), which offers clinicians downloadable, editable slide sets. This is an independent project. It uses none of their materials and is not affiliated with or endorsed by them.
 
-Journal theme colours are from [ggsci](https://nanx.me/ggsci/) by Nan Xiao. NEJM, JAMA, The Lancet and Journal of Clinical Oncology are named only to describe a visual style. The themes use no logo or licensed font, and the journals have not reviewed or endorsed them.
+NEJM, JAMA and Lancet theme colours are from [ggsci](https://nanx.me/ggsci/) by Nan Xiao. NEJM, JAMA, The Lancet and Journal of Clinical Oncology are named only to describe a visual style. The themes use no logo or licensed font, and the journals have not reviewed or endorsed them.
 
 ## Releases
 

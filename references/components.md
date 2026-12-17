@@ -25,7 +25,7 @@ space. `landmark.below:true` and `labelBelow:true` put the control labels under 
 
 Primitives for design, regimen, flow, baseline and statistics slides: `rect`, `track` (gray band), `line` (horizontal or vertical
 only, `arrow:true`), `dot`, `card` (`teal:true` = filled key card), `text`, `table` (native). Colours: ink, gray, mid, track, white, teal (= key colour of the theme).
-For the control group in hand-built charts use `ctlFill` with `ctlEdge` (bars, dots), `ctl` (lines) and `ctlText`, never white or gray, so that themes apply.
+For the control group in hand-built charts use `ctlFill` with `ctlEdge` (bars, dots), `ctl` (lines) and `ctlText`, never white or gray, so that themes apply. The older names `ctrlFill`, `ctrlLine`, `ctrl` and `ctrlText` also work.
 Break lines explicitly; text wider than its box wraps in PowerPoint and overflows in the PNG. In the mono theme the PNG uses Inter, which is wider than Arial in
 the deck, so check both.
 

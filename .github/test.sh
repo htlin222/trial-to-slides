@@ -17,3 +17,4 @@ assert len(s)==22,f'{len(s)} slides'
 P
   echo "ok $t"
 done
+cd "$W/mono"; JP="$K/" node build.js --theme jco --font "Lora"; unzip -p ./*-jco.pptx ppt/theme/theme1.xml | grep -q 'typeface="Lora"'; echo "ok --font"
