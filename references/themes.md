@@ -17,6 +17,8 @@ The other colours were sampled from the references below.
 
 ## Reference for each element
 
+Figure style varies between articles, so a theme is a typical look, not a specification.
+
 "Measured" = computed style or pixel colour read on December 17, 2026. "Seen" = read by eye from the published figure.
 
 ### NEJM
@@ -72,6 +74,7 @@ Sources
 
 The measured colours replace the ggsci JCO palette (`0073C2`, `EFC000`, `868686`, `CD534C`), whose second colour, yellow, is hard to read on white.
 Bars, adverse-event plots, dose calendars and conclusions have no JCO reference; they only take the font and colours.
+In A the circles differ in size between subgroups; here only the overall estimate is larger. Censoring ticks are not drawn in any theme.
 
 ## How the fonts were chosen
 

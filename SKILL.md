@@ -51,9 +51,12 @@ reason never write a slide number in text or notes.
 - A deck built with a theme other than `mono` is saved as `<file>-<theme>.pptx`.
 - Default `mono`: black and white with one teal highlight. Use a journal theme when the user says `--theme nejm`, "NEJM style", "Lancet 風格"
   and so on. Do not switch to the theme of the journal that published the paper unless asked.
-- `references/themes.md` gives the colours, fonts and the measured source of every element. Read it before changing a theme.
+- `references/themes.md` gives the colours, fonts and the measured source of every element. Read it before changing or adding a theme:
+  each value needs a published figure or page as its reference.
 - Journal themes use Google Fonts, which `scripts/fonts.sh` installs here. Tell the user to install them too (send the font files or
   the Google Fonts names), or build with `--office-fonts`. `--font "Name"` changes the typeface in any theme.
+- In hand-built charts draw the control group with `ctlFill`, `ctlEdge` and `ctlText` (or the older `ctrlFill`, `ctrlLine`, `ctrlText`), never
+  `white` or `gray`, so that it follows the theme.
 - Never add a journal's logo or masthead, and never present a deck as issued by the journal.
 - Every table, figure and chart carries a reference to its place in the paper through `ref` ("Table 2", "Figure 3A", "Methods, Treatment").
   Data from another source need that source in full. Fix every "No reference" warning before delivery.
