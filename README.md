@@ -5,6 +5,8 @@
 <h1 align="center">trial-to-slides: clinical trial paper to PowerPoint</h1>
 
 <p align="center">
+<a href="https://github.com/htlin222/trial-to-slides/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/htlin222/trial-to-slides?color=006F78"></a>
+<a href="https://github.com/htlin222/trial-to-slides/actions/workflows/release.yml"><img alt="Release workflow status" src="https://github.com/htlin222/trial-to-slides/actions/workflows/release.yml/badge.svg?branch=main"></a>
 <a href="https://github.com/htlin222/trial-to-slides/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/htlin222/trial-to-slides?color=006F78"></a>
 <a href="https://github.com/htlin222/trial-to-slides/forks"><img alt="GitHub forks" src="https://img.shields.io/github/forks/htlin222/trial-to-slides?color=006F78"></a>
 <a href="https://github.com/htlin222/trial-to-slides/issues"><img alt="Open issues" src="https://img.shields.io/github/issues/htlin222/trial-to-slides?color=006F78"></a>
@@ -105,7 +107,7 @@ Claude Code:
 git clone https://github.com/htlin222/trial-to-slides ~/.claude/skills/trial-to-slides
 ```
 
-Claude app: zip this folder and upload it as a skill, if your plan or organization allows it.
+Claude app: download [`trial-to-slides.skill`](https://github.com/htlin222/trial-to-slides/releases/latest/download/trial-to-slides.skill) and upload it as a skill, if your plan or organization allows it.
 
 Requirements: Node.js with `pptxgenjs`; Python 3 with `numpy` and `Pillow` (and `fonttools` for journal themes); LibreOffice; `pdftoppm`; `rsvg-convert`; `zip`.
 The PNG figures use the Inter font. The deck uses Arial unless a journal theme is chosen. If Claude's `pptx` skill is present, the finished file is also validated with it.
@@ -169,6 +171,10 @@ article text or original figures are included. This project is not affiliated wi
 The idea for this skill was inspired by [Clinical Care Options, part of Decera Clinical Education](https://deceraclinical.com/education/content/about-us), which offers clinicians downloadable, editable slide sets. This is an independent project. It uses none of their materials and is not affiliated with or endorsed by them.
 
 Journal theme colours are from [ggsci](https://nanx.me/ggsci/) by Nan Xiao. NEJM, JAMA, The Lancet and Journal of Clinical Oncology are named only to describe a visual style. The themes use no logo or licensed font, and the journals have not reviewed or endorsed them.
+
+## Releases
+
+Work happens on `develope`. Each push to `main` packages the skill, builds the example deck in every theme, and publishes a release with `trial-to-slides.skill` attached.
 
 ## Contributing
 
